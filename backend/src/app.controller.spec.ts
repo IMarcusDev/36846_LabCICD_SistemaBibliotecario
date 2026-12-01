@@ -1,25 +1,26 @@
+import { beforeEach, describe, expect, it } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
-import { PersonaController } from './persona/persona.controller';
-import { PersonaService } from './persona/persona.service';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
 
-describe('PersonaController', () => {
-  let controller: PersonaController;
+describe('AppController', () => {
+  let appController: AppController;
+  let appService: AppService;
 
   beforeEach(async () => {
     const app: TestingModule = await Test.createTestingModule({
-      controllers: [PersonaController],
-      providers: [
-        {
-          provide: PersonaService,
-          useValue: {},
-        },
-      ],
+      controllers: [AppController],
+      providers: [AppService],
     }).compile();
 
-    controller = app.get<PersonaController>(PersonaController);
+    appController = app.get<AppController>(AppController);
+    appService = app.get<AppService>(AppService);
   });
 
-  it('should be defined', () => {
-    expect(controller).toBeDefined();
+  describe('root', () => {
+    it('debe retornar "Hello World!" desde AppController y AppService', () => {
+      expect(appService.getHello()).toBe('Hello World!');
+      expect(appController.getHello()).toBe('Hello World!');
+    });
   });
 });
