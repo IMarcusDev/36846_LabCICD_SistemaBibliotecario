@@ -18,7 +18,7 @@ export class CreatePersonaDto {
 
   @IsString()
   @IsNotEmpty()
-  @MaxLength(100)
+  @MaxLength(20)
   identificacion!: string;
 
   @IsString()
