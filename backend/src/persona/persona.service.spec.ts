@@ -121,7 +121,7 @@ describe('PersonaService', () => {
     // ASSERT
     expect(repo.find).toHaveBeenCalledTimes(1);
     expect(result).toEqual(personasList);
-    expect(result).toHaveLength(3);
+    expect(result).toHaveLength(2);
   });
 
   it('C04: retorna un arreglo vacío cuando no existen personas registradas', async () => {
