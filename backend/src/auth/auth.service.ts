@@ -13,6 +13,9 @@ import { LoginDto } from './dto/login.dto';
 import { CodigoService } from './codigo.service';
 import { MailService } from './mail.service';
 
+// Duración del JWT: se usa al firmar (auth.module.ts) y en la respuesta del login
+export const JWT_EXPIRA = '30m';
+
 @Injectable()
 export class AuthService {
   private readonly logger = new Logger(AuthService.name);
@@ -148,7 +151,7 @@ export class AuthService {
       sub: usuario.id_usuario,
       username: usuario.username,
     });
-    return { access_token };
+    return { access_token, token_type: 'Bearer', expires_in: JWT_EXPIRA };
   }
 
   async listarUsuarios() {
